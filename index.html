@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>POP STIXIce Cream Billing</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Ice Cream Billing</h1>
+    </header>
+
+    <main class="container">
+        <section class="inventory">
+            <h2>Inventory</h2>
+            <div class="inventory-controls">
+                <form id="item-form" autocomplete="off">
+                    <input id="item-name" type="text" placeholder="Item name" required>
+                    <input id="item-price" type="number" placeholder="Price" min="0" step="1" required>
+                    <input id="item-stock" type="number" placeholder="Stock qty" min="0" step="1">
+                    <select id="item-category" required>
+                        <option value="Natural">Natural</option>
+                        <option value="Exotic">Exotic</option>
+                        <option value="Special">Special</option>
+                    </select>
+                    <button type="submit">Add / Update Item</button>
+                    <button type="button" id="reset-form" class="secondary">Clear Form</button>
+                </form>
+                <div class="inventory-tools">
+                    <button type="button" id="export-inventory" class="secondary">Export Inventory CSV</button>
+                    <button type="button" id="import-inventory" class="secondary">Import Inventory CSV</button>
+                    <input type="file" id="import-file" accept=".csv,text/csv" style="display:none">
+                    <button type="button" id="reset-inventory" class="warning">Reset Inventory (Defaults)</button>
+                </div>
+            </div>
+
+            <div class="inventory-list">
+                <div class="tabs">
+                    <button class="tab active" data-tab="Natural">Natural</button>
+                    <button class="tab" data-tab="Exotic">Exotic</button>
+                    <button class="tab" data-tab="Special">Special</button>
+                    <button class="tab" data-tab="All">All</button>
+                </div>
+                <div id="inventory-items" class="items"></div>
+            </div>
+        </section>
+
+        <section class="cart">
+            <h2>Cart</h2>
+            <div id="cart-items" class="cart-items"></div>
+            <div class="cart-summary">
+                <div class="totals">
+                    <div><span>Subtotal</span><span id="subtotal">0</span></div>
+                    <div><span>Tax (0%)</span><span id="tax">0</span></div>
+                    <div class="grand"><span>Total</span><span id="total">0</span></div>
+                </div>
+                <div class="actions">
+                    <button id="clear-cart" class="secondary">Clear Cart</button>
+                    <button id="generate-bill" class="primary">Generate Bill</button>
+                    <button id="save-bill" class="secondary">Save Last Bill</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="sales">
+            <h2>Daily Sales Report</h2>
+            <div class="sales-controls">
+                <input type="date" id="report-date">
+                <button id="refresh-report" class="secondary">Refresh</button>
+                <button id="clear-sales" class="warning">Clear Sales Data</button>
+                <button id="download-csv" class="secondary">Download CSV</button>
+            </div>
+            <div class="sales-summary">
+                <div><span>Bills</span><span id="report-bills">0</span></div>
+                <div><span>Items</span><span id="report-items">0</span></div>
+                <div class="grand"><span>Total</span><span id="report-total">0</span></div>
+            </div>
+            <div id="sales-list" class="sales-list"></div>
+        </section>
+    </main>
+
+    <template id="inventory-item-template">
+        <div class="item">
+            <button class="add-btn" title="Add to cart">+</button>
+            <div class="info">
+                <div class="name"></div>
+                <div class="meta"><span class="category"></span> • ₹<span class="price"></span> • Stock: <span class="stock"></span></div>
+            </div>
+            <div class="row-actions">
+                <button class="stock-dec">-1</button>
+                <button class="stock-inc">+1</button>
+                <button class="stock-inc10">+10</button>
+                <button class="edit">Edit</button>
+                <button class="delete warning">Delete</button>
+            </div>
+        </div>
+    </template>
+
+    <template id="cart-item-template">
+        <div class="cart-row">
+            <div class="cart-name"></div>
+            <div class="cart-controls">
+                <button class="qty-dec">-</button>
+                <input class="qty" type="number" min="1" step="1">
+                <button class="qty-inc">+</button>
+            </div>
+            <div class="cart-price">₹<span class="unit"></span></div>
+            <div class="cart-line">₹<span class="line"></span></div>
+            <button class="remove warning">x</button>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+    <noscript>This app requires JavaScript.</noscript>
+</body>
+</html>
+
+
